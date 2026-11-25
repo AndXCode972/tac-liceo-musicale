@@ -42,7 +42,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
 
 
 <script src="../../_assets/js/codice.js?v=d08015bc" defer></script>
-<script src="../../_assets/js/tac-core.js?v=351f9c39" defer></script>
+<script src="../../_assets/js/tac-core.js?v=e489ada9" defer></script>
 </head>
 <body>
 <div id="tac-deck">
@@ -113,21 +113,21 @@ try { module = undefined; exports = undefined; } catch (e) {}
     <div class="colonne3">
       <div>
         <p><strong>Per tastiera</strong></p>
-        <tac-stave tastiera clef="treble" time="4/4"
+        <tac-stave numeriche tastiera clef="treble" time="4/4"
                    caption="La destra: tre note; la sinistra: il basso"
                    soprano="g/4:w" contralto="e/4:w" tenore="c/4:w" basso="c/3:w"
                    width="300" tempo="50" play></tac-stave>
       </div>
       <div>
         <p><strong>Per voci, stretta</strong></p>
-        <tac-stave clef="treble" time="4/4"
+        <tac-stave numeriche clef="treble" time="4/4"
                    caption="Due voci per rigo, le tre superiori vicine"
                    soprano="g/4:w" contralto="e/4:w" tenore="c/4:w" basso="c/3:w"
                    width="300" tempo="50" play></tac-stave>
       </div>
       <div>
         <p><strong>Per voci, lata</strong></p>
-        <tac-stave clef="treble" time="4/4"
+        <tac-stave numeriche clef="treble" time="4/4"
                    caption="Due voci per rigo, le tre superiori distanti"
                    soprano="c/5:w" contralto="e/4:w" tenore="g/3:w" basso="c/3:w"
                    width="300" tempo="50" play></tac-stave>
@@ -146,7 +146,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
     </div>
     <p>La verifica pratica &egrave; una: la distanza fra <strong>soprano e tenore</strong>. Entro l&rsquo;ottava le tre voci superiori sono contigue (stretta); oltre l&rsquo;ottava c&rsquo;&egrave; spazio per un&rsquo;altra nota dell&rsquo;accordo (lata). Il basso resta fuori dal conto. Lo stesso basso di otto battute, realizzato due volte:</p>
 <div class="righe">
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="D"
            caption="Re maggiore, otto battute in disposizione stretta: soprano e tenore sempre entro l’ottava"
            soprano="f/4:h g/4:h | e/4:h f/4:h | f/4:h g/4:h | f/4:h e/4:h"
@@ -156,7 +156,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
            cifre="I · IV · V · I · vi · IV · I64 · V"
            width="900"
            tempo="56" play></tac-stave>
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="D"
            soprano="f/4:h a/4:h | f/4:h g/4:h | f/4:h e/4:h | d/4:w"
            contralto="d/4:h e/4:h | d/4:h d/4:h | d/4:h c/4:h | a/3:w"
@@ -166,7 +166,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
            width="900"></tac-stave>
 </div>
 <div class="righe">
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="D"
            caption="Lo stesso basso in disposizione lata: il tenore della prima versione sale di un’ottava e diventa contralto"
            soprano="f/5:h g/5:h | e/5:h f/5:h | f/5:h g/5:h | f/5:h e/5:h"
@@ -176,7 +176,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
            cifre="I · IV · V · I · vi · IV · I64 · V"
            width="900"
            tempo="56" play></tac-stave>
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="D"
            soprano="f/5:h e/5:h | f/5:h g/5:h | f/5:h e/5:h | d/5:w"
            contralto="a/4:h a/4:h | a/4:h g/4:h | a/4:h g/4:h | f/4:w"
@@ -210,13 +210,13 @@ try { module = undefined; exports = undefined; } catch (e) {}
     </div>
     <div class="colonne">
       <div>
-        <tac-stave time="4/4" paralleli-voluti="esempio d’errore: l’incrocio"
+        <tac-stave numeriche time="4/4" paralleli-voluti="esempio d’errore: l’incrocio"
                    caption="Dettaglio, errato: il contralto finisce sotto il tenore"
                    soprano="g/4:h g/4:h" contralto="e/4:h e/3:h" tenore="c/4:h c/4:h" basso="c/3:h c/3:h"
                    width="400" tempo="50" play></tac-stave>
       </div>
       <div>
-        <tac-stave time="4/4"
+        <tac-stave numeriche time="4/4"
                    caption="Dettaglio, corretto: scende il tenore"
                    soprano="g/4:h g/4:h" contralto="e/4:h e/4:h" tenore="c/4:h e/3:h" basso="c/3:h c/3:h"
                    width="400" tempo="50" play></tac-stave>
@@ -235,11 +235,11 @@ try { module = undefined; exports = undefined; } catch (e) {}
     </div>
     <div class="colonne">
       <div>
-        <tac-stave tastiera clef="treble" time="4/4" caption="Dettaglio: stretta nel registro medio"
+        <tac-stave numeriche tastiera clef="treble" time="4/4" caption="Dettaglio: stretta nel registro medio"
                    soprano="g/4:w" contralto="e/4:w" tenore="c/4:w" basso="c/3:w" width="330" tempo="50" play></tac-stave>
       </div>
       <div>
-        <tac-stave tastiera clef="treble" time="4/4" caption="Dettaglio: stretta nel grave, confusa" paralleli-voluti="esempio d’errore: il registro"
+        <tac-stave numeriche tastiera clef="treble" time="4/4" caption="Dettaglio: stretta nel grave, confusa" paralleli-voluti="esempio d’errore: il registro"
                    soprano="g/3:w" contralto="e/3:w" tenore="c/3:w" basso="c/2:w" width="330" tempo="50" play></tac-stave>
       </div>
     </div>
@@ -259,7 +259,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
     </div>
     <p>Le due forme hanno conseguenze opposte sulla tonica. Con la sensibile che sale e la settima che scende, la V7 <strong>completa</strong> risolve di norma su una tonica <strong>incompleta</strong>, con tre fondamentali e una terza, che Piston preferisce a due fondamentali e due terze (p.&nbsp;240); la V7 <strong>incompleta</strong> risolve su una tonica completa. Nella stretta le quattro note della V7 completa stanno tutte entro l&rsquo;ottava fra tenore e soprano; nella lata la forma incompleta lascia pi&ugrave; spazio alle voci.</p>
 <div class="righe">
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="Bb"
            caption="Si♭ maggiore, otto battute in disposizione lata: tre V7 incomplete e una completa"
            soprano="d/5:h e/5:h | d/5:h e/5:h | e/5:h d/5:h | e/5:h c/5:h"
@@ -270,7 +270,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
            segna="b1=V7 incompleta (fa, la, mi♭): tonica completa · b3=V7 incompleta"
            width="900"
            tempo="56" play></tac-stave>
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="Bb"
            soprano="d/5:h e/5:h | d/5:h e/5:h | d/5:h c/5:h | b/4:w"
            contralto="f/4:h f/4:h | f/4:h g/4:h | f/4:h e/4:h | d/4:w"
@@ -293,7 +293,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
   <div class="slide-interna">
     <h2>La disposizione in un corale di Bach</h2>
 <div class="righe">
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="F"
            caption="Bach, BWV 1/6, bb. 1–6, le quattro voci (la parte di corno non si riporta)"
            soprano="c/5:q a/4:q f/4:q c/5:q | d/5:q d/5:q c/5:q c/5:q | d/5:q e/5:q f/5:q e/5:q"
@@ -303,7 +303,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
            segna="b1=lata sul primo e sul quarto movimento · b2=il tenore sale al fa₄: stretta · b3=stretta"
            width="900"
            tempo="66" play></tac-stave>
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="F"
            soprano="d/5:q d/5:q c/5:q a/4:q | d/5:q c/5:q b/4:q a/4:q | g/4:h f/4:q f/4:q"
            contralto="a/4:q g/4:q g/4:q f/4:q | f/4:q e/4:q f/4:8 g/4:8 c/4:8 f/4:8 | f/4:q e/4:q c/4:q c/4:q"
@@ -439,7 +439,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
   <div class="slide-interna">
     <h2>Lavoro guidato: contralto e tenore su soprano e basso dati</h2>
 <div class="righe">
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="A"
            caption="La maggiore, otto battute: soprano e basso dati, con la cifratura"
            soprano="a/4:h b/4:h | c/5:h d/5:h | a/4:h b/4:h | c/5:w"
@@ -449,7 +449,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
            cifre="I · V · I · IV · I · V · I"
            width="900"
            tempo="56" play></tac-stave>
-<tac-stave time="4/4"
+<tac-stave numeriche time="4/4"
            keysig="A"
            soprano="c/5:h d/5:h | e/5:h d/5:h | c/5:h b/4:h | a/4:w"
            contralto="r:w | r:w | r:w | r:w"
@@ -462,7 +462,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
       <span class="etichetta">Da soli, poi a coppie &middot; 12 minuti</span>
       <p><strong>1</strong> (8 minuti). Scrivi contralto e tenore, due voci per rigo, scegliendo la disposizione accordo per accordo: quando il soprano sale, il tenore non lo insegue e la disposizione si apre; quando scende, si richiude. <strong>2</strong> (2 minuti). Sopra ogni accordo S o L. <strong>3</strong> (2 minuti). Controlla le coppie soprano/contralto e contralto/tenore: mai oltre l&rsquo;ottava.</p>
     </div>
-    <tac-chiuso invito="Una soluzione &mdash; si apre alla correzione" sale="YOl8gJRxftBk62wLO42wCg==" iv="qKJsaxRiAHUjOToT" dati="XwGuvXvtnhV6qtCwQz6WdSZZm7ilSIvvS9QuNEXF0WdnbOuBbbETjzp2sMB8j2p30ofa9OVLdf1Ay0m5LwoTs9VrrYw69h1BVhpHfXmyaRT8AT1MkXmR7XKaB7fgHtHJZCu3tjAW7IL3Rwx17DuXIEeRa9ePuuaZkTsJL6Oa1zr/+bebLmq+FSIWD7q1ne35jz8KLKFJqXX5PmW2KAM6fOdrAhzj8ud4Gpm7LlEDmSiI7zcMXbM8driGXjYk2kqM+nUZ2JRq0jT2MdccqPkP1BPJKJ2tZ/1pw1TL37r1mE60B+76oG65PcCtHcS+/2lomz1kEET3Y8vfk9VsxLY9kqkIq5mFNezE+uUzgTlqVuDNobdu28Cq8lXBcH/G+FUZ+SiCdrMNvcrrSrdiPRacYQhKk0Y5bvvQQbAfKg4skn+gimqLHxhXnkyZB7MAKgJ9ZkExl6W2AHICDTNeOl/8WK5ymNFdC76TALcvfxY34RjAO8FV8dEI0xBfDCaRC4DDSM1bcsXfvUOaVuvtcSlrciJiu3/fs4PkvbkvcGMrCwXNYY7FlByN334ZXMeNI6tZ+iTnJTXf8L2v4aj+ijvQDIQ9i8jff1B2P8R1QsYPz8EDGpx8FhfbscMv649g5XoTLT0w//ML4MNlGoQUvSWK0VouB6VRkcMWAOjmEgXXVbx5MQJ+BkvvgXBuFAI3qE1DVhOicEe1m7BkHAOVc9TK11tns7JfPKpvw71xXb70fOXUwHqIwu7bsdahqKQpSYVtliJFuWMr23w7Dlg3ZWNnv+US48P2YORbskQROjwjMg9K/j+uadErtD/PDEzjsbmWUxT2KlRK/e5HLtSHXajTimsfNcs7IGJlhu9HOeGmwLeFKcOC2hdoY+VS2SOTpeLIyi6mfr0ppGo9VWr+ZBZu/8rUheUhsDZACSC7wXo8Xe02HXf1TX27wpqfjBBa9MY7YJn6m3QE/lKlvbuVAvH2ktOKn6Fi6lAue00C6fdhzc/rs4wThnsNWpR1R/uLr3n63VBNwZKgfbYqDUZYq+S9lZFDxd/ZuKbusIs64gH9b5VXpnISCEKC81llNhdDC3kivUCyEQVttYYx5GU4CUYJeMXpvQ/KB/KtiIakmkAQujb3b1DuTVNM6Ii8OomoU0lLAwKgZAFPBnHd05UC6DWfnqCl3VNlzv3Yk6r7TY9zG15xwvEKtugw/rUEGh6ehflSGQE0y54tMLxr6WM6aUXAQwT1kT/VkYyCbFm7fa2EfgVp38SajAlFEglnOy64S2JwpV+Ea4jMKTVWvoW+LtJuwf0C+ppT9ChDMMbXE3vw2cWcp/RqCp/h6Av46RxlyIbH+WS+Pr+hmNezBrGbtYQqyyxooSmGvxrPAsBVlJqArnWxHcLT8Wm6dDtshVPbQjvSuxMZdPW6TkC8XtVlaaa5yWgvUmnSnNQ7xL8J06wznWpxRqv5rQii3nxikL6DfB+kCbrUKIvPpzYStPCYrmTSRO4vkXkH3NlfWYzHH+lpvkPLbs+AHGVt7jCTg0q/iNUsLDZjLtcJoMe2ptm+8HX5jqsKeA6NBmKqj7nc8YyYaPbTrwqsIY5JHj3nYpzCZ9oxEhvf7NCsfgknEpy1spmkPloeQR38JCgvIWQoCE02i3NJu8XEvL2lhT9eXKpV7JVBpACUpccg9t3QQ5wBnaZhtH4Zrjqke6VjkmQmu5j/zA=="></tac-chiuso>
+    <tac-chiuso invito="Una soluzione &mdash; si apre alla correzione" sale="TjGjs987sjFxc6FnUnslQA==" iv="ooTOY1a7R3Bb2Vgs" dati="K/WMGD7lkf3YVFQvdo7fFI33gLUfqPIQVpwUWRuwSh0Gq1GFIUjEI5nvWrXFywk2Mf1QlDyNKwY65pb+YiCoYMPyubjIjW9yp4L2tmYcznmfvlbKHf+E9XdW/a7Vytlo4oEKgMPvGHDetgCeqjKx93+XiBRt27VJBnMlbeGGwJANMfyz1s9dJJis1LMRh/IsXJbppAF8onIQ8mlcK1o/zd087rzFZG+v9jBpM166SGC7bIX7WTSuOe0scllvLuMvkQG8mLrFy+z1y3TQlk6jLDYhP2TYEYtkRK1N+nUtyDSxBN+qXBjYjO+OgwTa8ts6TDlvXVhPubQMt81+6hqXDgIQy9lw3wg9Mxu76Rf5SqXp6Bw3aTnhQUGPfTt8VAdwUGaWxdMmPfWrNuipKlPXmrTvevAvZQSzdzYq7Sg+YsAnWlITeGlLQ7FbP6/Ldz8BXMHUdty1y+F5TkznsYuy5HHSSnrf1CbU0Vg99QFZJS/SHsS0sG4LBjAUilzecw+v5V4+fd7uAy9mW9YFpA6drfgd3Hu7t1v1/22UVIL8ABiOJloh0Dyp/0XMOxMhA6SBqBSJSqqTYnxnRpTUD7aNeqTETp8QD9wN4N0UK8YN7/6zjAdAi6xmD6LXYAQ+pli3Pk38jDb7MwpRpr78f/lck4WPjDa/6KAOndpgLmAcoJRzAYaV+IoYzBw4AgG56JrfViWqcnbIr4LjCRmc/w1J5l/BwVfy1b6QCvRTwtc11O4PN8uv0Pti1+6xPcWd7TtnvD+wiwpUzX0mQaEGfIz+GhEH2Go7iMLXzwko261gTz1OPwRrYj9Te2i+eXZCSRYSvAv5tp68RjzHMTtbjEzO8cNFFOnUBobhx1OECalGnAV6v6c2M33hMSyEp68C6R/Dz+QA0g/EIGnx1u1psE/lwSnBW5vDc6QH9V8p6AZGYd7JnGg9lhdI5SANfTlk0rff9EYJsEd3vD+soZqkr+zv0NgpSxbKd8zCNCYQ0CqLdJ8U0090TeONwRwQMyWzbCK6pCoBPZhE+t0dHjXFFSdtKv2ZzzX2zHq+S5G0SGjLRv0j0w0zayM2xnJ6pIlR5ptocwLd73jW9vnbPEHyiBa2EB27mRceT9UETUFJXdw2UcvTxVHfwqTMWht/aDp7tD5tOgLI9cxio47imH/Oq0t1DkqZEocPZgsozXz4BOLgwucIGGiBpvFQxLQ3X0sbp1bL6zvztEhaezl4BKoguuqXYK92/+fV124QM937eaX/UI/Ei+JxIsETOk1RY1GfRAVj4YtWoWttMs/8cYSdlVNJ/BDOMNH6xrjGyVm5OTErAYFg2SM6DAqwLn0VIHuyFkpD2dUCuBve5iSRzKEQyPPztN06GsJYJW3oHjIP4+u1Z/m69ZyUOtc8JGFWWJpBvhu1cvx35vz1TmAiDEMXXVuXq/NZLD8pkpJCjaYfYSHUscHgMiiiseJt64fBl6OAMkl03X8CDQ1dZwyWDvKauHyZI9X2HC4SnVjDw4L8RFjUjCUFbWNc6to52q8JVE/ysToTFSqit0iggnnZvhKzRt2nMjC/qfUEBEYeQCLqkJo65dzyCT70NxYKtCMb0lloJmtJJx8nerSbD3b+sEZUBJ5MDueNrIHnZ17tnop+64hncgaio91YaXrAAa2TIyZmrCM+ZdX9oCjuJm0TUmNJdM1wOLPLojrC1ZFzq/coAx9IgIlEFXfV6ef11GWNKLcaj6JUX03d"></tac-chiuso>
   </div>
 </section>
 
@@ -496,7 +496,7 @@ try { module = undefined; exports = undefined; } catch (e) {}
       <p>Realizza a quattro parti il basso dato, un accordo per minima, due voci per rigo. Nelle bb.&nbsp;1&ndash;4 la disposizione &egrave; stretta (soprano e tenore entro l&rsquo;ottava); dalla b.&nbsp;5 alla fine &egrave; lata. Sopra ogni accordo scrivi S o L.</p>
       <p>Il cambio alla b.&nbsp;5 si fa per gradi: una voce sola si sposta, di poco, e nessuna voce scavalca la vicina. Il basso chiede I, IV, V, il vi, i primi rivolti, due settime di dominante e il 6/4 cadenzale. Controlla soprano/contralto e contralto/tenore: mai oltre l&rsquo;ottava.</p>
     </div>
-    <p class="rimando">Sul <strong>quaderno</strong>, a matita. La foto del lavoro finito va su <strong>Classroom</strong>. Nel Workbook: <a href="../materiali/workbook-composizione.html#C3-U1-L2-05">apri l&rsquo;esercizio <strong>1.6</strong> &#8599;</a></p>
+    <p class="rimando">Sul <strong>quaderno</strong>, a matita. La foto del lavoro finito va su <strong>Classroom</strong>. Nel Workbook: <a href="../materiali/workbook-composizione.html#C3-U1-L2-05">apri l&rsquo;esercizio <strong>1.8</strong> &#8599;</a></p>
   </div>
 </section>
 
@@ -535,25 +535,25 @@ try { module = undefined; exports = undefined; } catch (e) {}
       <p>Scrivi un contrappunto di <strong>seconda specie (due note contro una)</strong> sotto il canto fermo, in modo eolio (finale la): nove battute. Comincia su una consonanza perfetta, alla cadenza la sensibile sale alla finale, niente quinte e ottave consecutive.</p>
       <tac-stave caption="Il canto fermo" clef="treble" time="4/4" notes="a/4:w | g/4:w | e/4:w | f/4:w | g/4:w | a/4:w | g/4:w | b/4:w | a/4:w" tempo="72" play></tac-stave>
       <p class="rimando">Sul <strong>quaderno</strong>, con la sigla <strong>C3-CP-U01-L2</strong> in testa; la foto va su <strong>Classroom</strong>.</p>
-      <tac-chiuso invito="La soluzione &mdash; si apre in classe, alla correzione" sale="iGpTtIa34brdb/q5zQta0A==" iv="kL4Oj+EnRHaYO4ws" dati="Gnz0cnBFlOJiZhuKW9iFaS1FaA9sDi2HWYtaIIfi5RSrjVUpG08iKNFHXNCMDRZYVNiaaZ3tRmCW9CsdMa9/cbR2eDCpF9lYbhioN6vdsLB51fgH4E4L+il0vYM9o5op9V4dDoAbtmoBqC9dWSNeEernZkS6tOsU0B7a2ds4Kg+xYK5eFB0y8CWo5Oh7xr4IgzI7laOgo7soNk+ztxp100g5WrslAW7vwJbevsKX62gbzgxQ4SVY0ZR/pAk6WQKnmePDlJuaqj2GY3+UDJ1/t4sLTfutfits2nFjuuTvVt/MnRmJLNBeAnxQ0sxVbMmrMa03rzhsZC7rFsxLU9lljNZwwwycL7QhniD07o+JMZbQGN9QoW5Adwap655x9VpeRDG1NltrwWezuujiitVoMyv89a8UIvrAvxYlSOKedf+UbA=="></tac-chiuso>
+      <tac-chiuso invito="La soluzione &mdash; si apre in classe, alla correzione" sale="XYhfCRV3yRpEvX5r7O82uQ==" iv="2AbA0t3Ldfj5joxP" dati="X2iS27f2VWwmFhfuG828rcfaQ1NBg0+WvpLf7emFCBsYMCiMr2mF5cHfmxhALkiKmPU9DUQ6z+4yOAMnLoud0vLQm9caZaZZ4jD0Yl3S6xVsNJr7EpCEwfbNauz+bSC6cLQNdOjkHLcA00/TYC31c61SsVCQaaPViVs7rijR1+fASW9Vo0DBZWGuEtSKhptlLOOcgpLPAETCorQGM7rG60Bm+pX2U0lbwaGgEztOaSffnI4N7bmoJvVLhyafmPldODrXUtdtzHiJTpvYVoXePkuAELCXok2SA4a2n+Li38Fh3KtXgXyp1RR6G8xynXI00eGFk5MsQ8gfQzldEygNzfw9C+6QogFgkMUj8TUh/NqvPJ7pLaK+var2vgtBPCZRd1HGyohLqFeeGZ190Bh42ChNPEjIhetHWSjnhqt/jTCgOQ=="></tac-chiuso>
     </div>
     <div class="riquadro compito scrittura-casa" id="C3-BD-U01-L2">
       <span class="etichetta">5 &middot; Basso da realizzare <span class="dettato-sigla">C3-BD-U01-L2</span></span>
       <p>Realizza a quattro parti il <strong>basso senza numeri</strong>: otto battute in 4/4, re maggiore. Trova tu l&rsquo;accordo di ogni nota (la regola dell&rsquo;ottava &egrave; il punto di partenza) e scrivilo sotto; poi il soprano, poi le voci interne. Accordi che puoi usare: I, IV e V, allo stato fondamentale e in primo rivolto.</p>
       <tac-stave caption="Il basso" clef="bass" keysig="D" time="4/4" notes="d/3:h g/3:h | a/3:w | f/3:w | g/3:h a/3:h | d/3:h b/2:h | a/2:h f/2:h | g/2:h a/2:h | d/3:w" tempo="60" play></tac-stave>
       <p class="rimando">Sul <strong>quaderno</strong>, con la sigla <strong>C3-BD-U01-L2</strong> in testa; la foto va su <strong>Classroom</strong>.</p>
-      <tac-chiuso invito="La soluzione &mdash; si apre in classe, alla correzione" sale="m1NdCTmNTaFUK0/2ciIbgQ==" iv="DZoYZxjT4QolCBrK" dati="i1Cfni05f3YNTP1AyJWhYzuO1RFuBabeaYB3hlS/TaXltIycbL+RCGVaAs+GYThQTZFfqcDwi9jH4SA6hetPquusin8eiJ2XGn03zxWNgZ+6VBsjcKxIsne/yvFPfaFKtxOVlpQZTaE6AR8hyC5s96ULdNB1iyvVpwpnPaChV8vN0o2ShbFD6P04GDdc7kJ7cFGOHuz8e0yotUZQnmgY1z4x8zhvVM05ibe7MuBHrJWGYXg834PPcVq6TOSTGGpEZWEvl1DH3CwpfD01XdiEL/j0OWk8edozM/bxa/MXxmpXzJYmnS4szdfmn8wFZdioQOH8S1YC0ePa1g1A1/ZQ3mHjUEYpLbkdbl5gC/Uz6UagWH63nwbf1psD2o4R1W1t1c0eOMo7HN04/BuGWBiRvn+boPvTFatiEIf4Xw8Qa0uDHlk0dN68t3cs0MlgdQyE7viGLhUew//ZflgO2aGh1fw5gFOGVKpqGc2WEwFpEf1o6pyLUaC1lqeNpShzWaGg4UybTMQ3TL2LTwPKIiUN6ozFwbF7wVqqBXBR2WT4JQ7mfzpzfWAyimZ0UDEBUYojs3hlYV/jCaEVpDvFzVPA/gLxsCg1fL9nJReewfAfI28GbnLy/7GnLTpviLnV6blFtvRu8vspPw/aH300N4Brx/WWzWeyF/V7OTm2Pgkvt+GYLqxUiLCKRYsVsEsRhmbw0vBHhyXcxndd9iLfc7kC4gPTkLy/4P5wHyMQ+FK1R8mkbvVeMNs32PZmk90VlH/mtLBPQxyy4KY7p4onYWOFD0qHmfqwtFrhmQd27TanhpHzj+DvuNVx"></tac-chiuso>
+      <tac-chiuso invito="La soluzione &mdash; si apre in classe, alla correzione" sale="EZGvLN+/N3kMoyYb4KgVuA==" iv="7XdAPN7u1K9bDThk" dati="amPui+RhOCjixLkeAU11NbmF0jiczhJ6D/n3XdDVSqGfwXnS1cAWf4WGVeEEGqGbFWMbeooAurvqIcRL/vtnsxkJm4ZOthfKo/ANtZFEresf0UQnh8nBDnrwNVheveYB1JDoKfC7t9e7pggJRJ9Nng//1q7Vp52WyHlQKFbpU9kF9+oFT/tt8QjAGkQgz5amzhKvSBTNSeXmsiQoOTdjz1QUjtFoH3ce6FQ3Z53JVq2GYg+0irstspRmPJ9q8q44FhAxuhhv+Ex2hc+Ixj+lfbDDBvZJxIG7TiHcGHfp6B+PuIoNs2pmsvnAwkCLG5elLOSaSrV/Gn9Dbfjp0EIMq0lG9p20nmAgffcI8XQnnPMBbzlICJ/FlvkOrjaI3jmtizxsQ4ihZ4Eb0cmV73YdCSwJJtxfq7OsfFd03Ebz8sldHNZj14/c31xDQixCokYLkUbuGrPuzxvVqAwuk4i6NqBQo1dXs+7zcTacj7FYU4tdXgOxutWVY2bAlATN6Lcz5eKAnYkrhuOKbgYvTvHUOkBQFXe3UGrd1jzMZDQQwdlGyI2smzkuOxIXTmOsa8xWLU7xFLhFTZTPib6MLjf7FYJbgUqN2izYq524mgK7NasJiekdNd3rgP9zDcLQkHVU5fNFvt6tSQLICH2mxj8WRix8+r73HjLsCPHLX0wWR9bEAKcpNsq8GgbRxvIhWeF2zIv++fFwz7F2guSfaqRhrWse0LH1ldPtidHv8YpJ2O12RVvvQfXjSRVXhjw/AQrY8rAf3dFsWWQw8xJXI9Zf+fm/1y+BCm47BFr97IdG/NAVm3JvzGCN"></tac-chiuso>
     </div>
     <div class="riquadro compito scrittura-casa" id="C3-CD-U01-L2">
       <span class="etichetta">6 &middot; Canto dato da armonizzare <span class="dettato-sigla">C3-CD-U01-L2</span></span>
       <p>Armonizza a quattro parti il <strong>canto dato</strong>: otto battute in 4/4, sol maggiore. Prima le cadenze, poi il basso per intero, e solo alla fine contralto e tenore. Accordi che puoi usare: I, IV e V, allo stato fondamentale e in primo rivolto.</p>
       <tac-stave caption="Il canto dato" clef="treble" keysig="G" time="4/4" notes="b/4:w | a/4:h b/4:h | c/5:w | a/4:h d/5:h | c/5:h a/4:h | g/4:w | g/4:h f/4:h | g/4:w" tempo="66" play></tac-stave>
       <p class="rimando">Sul <strong>quaderno</strong>, con la sigla <strong>C3-CD-U01-L2</strong> in testa; la foto va su <strong>Classroom</strong>.</p>
-      <tac-chiuso invito="La soluzione &mdash; si apre in classe, alla correzione" sale="SUS6NEDqW1mNY6NTnMYrDw==" iv="ggwlznpO8ARYLHg8" dati="q4Q4q5g6W62inFQwb9wRc0SZ6930+UQXxV2aqobOmZFKIBJ7tMELYPMoj6hguIrLDwv+cXFUjdY+I1VSab1rWPkv+veA2TjlI6uvhGJQoh+o3xNewnWlZbCQUMiyMcCNlRSzIKoDA74nLESwVppoxb/eWti/adaeIWRHe4PnU1EOkE/C5sK5AN5S3fGKZ3t9850QP/P9+D3JVDR/4vgZNLW4U74ADLWAe0TAuOSeuNBjjQiHNBdAJz3/Qm8SKgE2xBZZkdtPKcR/aFluBLX4Ndm8n+nuhj1zYsww9FJhhzGSvTJTheGIMJvvPMfxpfq58Dx4PXeyFtPoiwcUSdNo9HAs/LXr2KySoYBRAeQ4zTAzsA1fLYUBMsoEBgbNg14/mgy+zZfiMTdZfvHVr3MnZkd/DUvtBpoo7VQDbCPZ5hC48pq+nKiWZE+Pn+Z5wY6JC+Oh0aUm+XC0v5ifVOYhe4j9JYPTeDnvZTQuU5ju9cDdGrSg4TtK0LHThdoOaCGF4IIVNXiKnTraWWpFIRyu46/lVcf3MP93AxnzCwlRcRF76Mevd2JLK1FzDSoDF443zzGKpwzg/zT0LmyHd0ciXW6q0uPbs2u5AYuUMAFXFKfZonnJ8MVKdgk8NYKSAQzGJQ2kQPB7ZlLW6a6oVQN47heCkuzgtjqSjcSqcWe3IAgkCqSDbRYS0mGjW5R8TOuARn7XybYvTzSUyx0XPzOAfRS4O9+/ihgmK6gepqI8PJmUED+9gmbJAhBYikTXKZpuStuLhBrBf0rG"></tac-chiuso>
+      <tac-chiuso invito="La soluzione &mdash; si apre in classe, alla correzione" sale="zRtPOnr7NKHqi42Ef20iEQ==" iv="Hx6jrYTyjfDWK4Cy" dati="pP7Vz05oxE/81rdKyVizjH2HdE+Bxl5Vwwa7h231JUSE4e+ZdzbXmQ3IpLV8CvpqwEDnfnil4V+DUccSp+T8CcyjUMX0gFur/YsUmYjz2/47ohR8k2UcXlIrIbod/jcJm9mh+zCfiqEVFM9aQbN4hgvte9VucEfgjDAw7NWj/M52gHYKp7uK0q9dva/p8pIpGYApFhL9x9UEgKAU4kVV57F/NyWdmBiAlHkEcXh25iSqT1Z5eesFj6A8r+PzwdUwFaJjT2BG5wX5UtTZcQavPqBl4NL0eUwpUukthGaP/DHTvW7mQmphulgWjcf4pE3MHmMDlC/msLbJicFAceFezL8NQ4g6pZEfYOfjaaR/3uboQI7Cwl0XcE/uAjvhRYOiYNXE13I+wZlveTFenyqpFfa/8rP0M2H34UxT7/EcREz5WRX9PEc85YH05OW/wYy9FUmlcCjYVxrH55AOBhBFNwm3lqufo+WlC6TI8lJ2X2F6x7coRqfwhRcRzsOGFdr5tvGd7goAcz6kVMBi6f+1rBbccMAp71JUM3Xpm3btgUIdKCB1j0yECVLNZ7Gl4KhJMAS9GG9Bv7+IeBt6ooeyx8zhJUTt16gnfMM2A9MP6zb/Ex3qto5Zi17xTJZuhyu8bmBYVc9Z59kw8ZkYviqGm4LGY3BoVdGhfo9WLBWd/1LkCs6vC8Ryy2atXv+47/FcD2UoewzBtGFPWrAaVXZqBHxWyl6aLE7vXw7wOTou+Sy9SpNEpdG+7szyj/jVT6LKOX9He9A6pL2t"></tac-chiuso>
     </div>
     <details class="per-registro" style="margin-top:1rem;font-size:.85rem;opacity:.9">
       <summary style="cursor:pointer">Testo per il registro elettronico</summary>
-      <p class="testo-registro" style="margin:.4rem 0;padding:.5rem .7rem;background:#f5f3ff;border-radius:6px;user-select:all">Scritto: Un basso di dodici battute in sol maggiore: quattro battute in stretta, poi in lata (Workbook, esercizio 1.6), sul quaderno; la foto va su Classroom. Solfeggio dal quaderno di lettura: parlato n. 16, 17; cantato n. 18, 19; ritmico n. 20, 21; endecalineo n. 22 (a tempo, senza fermarsi). Dettato C3-D-U01-L2 dalla pagina della lezione (sezioni da ascoltare, o le fasi della procedura guidata), sul quaderno con la sigla. Contrappunto di seconda specie sul canto fermo (C3-CP-U01-L2). Basso senza numeri da realizzare a quattro parti (C3-BD-U01-L2). Canto dato da armonizzare a quattro parti (C3-CD-U01-L2).</p>
+      <p class="testo-registro" style="margin:.4rem 0;padding:.5rem .7rem;background:#f5f3ff;border-radius:6px;user-select:all">Scritto: Un basso di dodici battute in sol maggiore: quattro battute in stretta, poi in lata (Workbook, esercizio 1.8), sul quaderno; la foto va su Classroom. Solfeggio dal quaderno di lettura: parlato n. 16, 17; cantato n. 18, 19; ritmico n. 20, 21; endecalineo n. 22 (a tempo, senza fermarsi). Dettato C3-D-U01-L2 dalla pagina della lezione (sezioni da ascoltare, o le fasi della procedura guidata), sul quaderno con la sigla. Contrappunto di seconda specie sul canto fermo (C3-CP-U01-L2). Basso senza numeri da realizzare a quattro parti (C3-BD-U01-L2). Canto dato da armonizzare a quattro parti (C3-CD-U01-L2).</p>
       <button type="button" style="font:inherit;font-size:.8rem;padding:.15rem .7rem;border:1px solid #c4b5fd;border-radius:5px;background:#4c1d95;color:#fff;cursor:pointer" onclick="var b=this,t=b.parentNode.querySelector('.testo-registro').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiato';setTimeout(function(){b.textContent='Copia'},1500)},function(){prompt('Copia il testo:',t)})">Copia</button>
     </details>
   </div>

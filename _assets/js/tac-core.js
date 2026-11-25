@@ -2565,14 +2565,24 @@
 
       /* ── la cifratura ── */
       const grezze = String(this.getAttribute('cifre') || '').trim();
-      if (!grezze) return;
+      /* ⚠ 25/11/2026, Andrea: «mancano spesso le numeriche dei bassi, che
+         invece devono esserci sempre. Per i contrappunti l'intervallo deve
+         essere in mezzo ai righi, non sotto». Due attributi nuovi, che
+         `monta.py` mette da sé sugli esempi:
+         · `numeriche` (quattro parti): la numerica del basso si CALCOLA
+           dalle voci, accordo per accordo, e sta subito sotto il basso; i
+           gradi (`cifre`), se ci sono, scendono di una fila;
+         · `intervalli` (due voci): l'intervallo fra le due voci, nota per
+           nota della voce più mossa, in mezzo ai due righi. */
+      const conNumeriche = this.hasAttribute('numeriche') && this.hasAttribute('soprano');
+      const conIntervalli = this.hasAttribute('intervalli') && staveB && this._datiB;
+      if (!grezze && !conNumeriche && !conIntervalli) return;
       /* ⚠ LE CIFRE VUOTE NON SI BUTTANO. Un basso cifrato ha una cifra
          su un accordo e niente sugli altri, e la posizione conta: se le
          caselle vuote si scartano, tutte le cifre scalano di un posto e
          l'esercizio diventa sbagliato in silenzio. Il posto senza cifra
          si scrive « - ». */
-      const cifre = grezze.split(/\s*[·|｜]\s*/);
-      if (!cifre.length) return;
+      const cifre = grezze ? grezze.split(/\s*[·|｜]\s*/) : [];
 
       const giu = this._vociGiu;
       const rigo = (giu && staveB) ? staveB : stave;
@@ -2644,19 +2654,162 @@
       const occhio = corpo * .8;      /* quanto sale il segno sopra la base */
       const base = Math.max(fondo + 32, inchiostro + 8 + occhio);
 
-      let k = 0;
+      /* ── le voci nel tempo: [{t, fine, d}] senza stanghette ── */
+      const armKs = ARMATURE[this.getAttribute('keysig') || 'C'] || [];
+      const segnoKs = armKs.length ? (armKs[0] === 'b' ? 'b' : '#') : '';
+      const linea = (testo) => {
+        let t = 0; const out = [];
+        leggiNote(testo || '').forEach(dd => {
+          if (dd.stanghetta) return;
+          out.push({ t, fine: t + dd.battiti, d: dd }); t += dd.battiti;
+        });
+        return out;
+      };
+      const altezza = (k) => {
+        const p = N.scomponi(k);
+        return { gen: 'cdefgab'.indexOf(p.lettera) + 7 * p.ottava,
+                 alt: p.alt === 'n' ? '' : (p.alt || (armKs.indexOf(p.lettera) >= 0 ? segnoKs : '')),
+                 inArm: armKs.indexOf(p.lettera) >= 0 ? segnoKs : '' };
+      };
+      const suonaA = (L, t) => L.find(x => x.t <= t + 1e-6 && x.fine > t + 1e-6 && !x.d.pausa);
+      const SEGNO = { '#': '\u266F', 'b': '\u266D', '': '\u266E', '##': '\u266F\u266F', 'bb': '\u266D\u266D' };
+
+      const estesa = this.getAttribute('numeriche') === 'esteso';
+      /* la numerica di un accordo, dalle note sopra il basso */
+      const numerica = (basso, sopra) => {
+        const b = altezza(basso);
+        const gen = {}, segni = {};
+        sopra.forEach(k => {
+          const u = altezza(k);
+          const g = (((u.gen - b.gen) % 7) + 7) % 7 + 1;
+          if (g !== 1) gen[g] = true;
+          if (u.alt !== u.inArm) segni[g === 1 ? 8 : g] = SEGNO[u.alt] || '';
+        });
+        const ha = (...gg) => gg.every(g => gen[g]);
+        let fig;
+        if (ha(2) && ha(4)) fig = ['4', '2'];
+        else if (ha(2) && ha(6)) fig = ['4', '2'];
+        else if (ha(4) && ha(6) && ha(3)) fig = ['4', '3'];
+        else if (ha(6) && ha(5)) fig = ['6', '5'];
+        else if (ha(7)) fig = ha(2) ? ['9', '7'] : ['7'];
+        else if (ha(4) && ha(6)) fig = ['6', '4'];
+        else if (ha(6)) fig = ['6'];
+        else if (ha(4) && ha(5)) fig = ['5', '4'];
+        else if (ha(2) && (ha(3) || ha(5))) fig = ['9'];
+        /* lo stato fondamentale: in prima e in seconda si scrive 5/3 per
+           intero (`numeriche="esteso"`), dopo non si scrive, come d'uso */
+        else if (estesa && (ha(3) || ha(5))) fig = ['5', '3'];
+        else fig = [];
+        /* l'alterazione va davanti al numero che altera; quella della terza,
+           se la terza non è scritta, va da sola sotto (la «terza alterata») */
+        const fuori = fig.map(f => {
+          const g = f === '9' ? 2 : parseInt(f, 10);
+          return (segni[g] !== undefined ? segni[g] : '') + f;
+        });
+        if (segni[3] !== undefined && fig.indexOf('3') < 0) fuori.push(segni[3]);
+        return fuori;
+      };
+
+      let figure = [];
+      if (conNumeriche) {
+        const S = linea(this.getAttribute('soprano')), A = linea(this.getAttribute('contralto')),
+              T = linea(this.getAttribute('tenore')), B = linea(this.getAttribute('basso'));
+        let prec = null;
+        B.forEach(x => {
+          if (x.d.pausa) return;
+          let f = [];
+          const legata = prec && prec.d.legata;
+          try {
+            const sopra = [S, A, T].map(L => suonaA(L, x.t)).filter(Boolean).map(y => y.d.keys[0]);
+            if (!legata && sopra.length >= 2) f = numerica(x.d.keys[0], sopra);
+          } catch (e) { f = []; }
+          figure.push(f);
+          prec = x;
+        });
+      }
+
+      /* ── gli intervalli del contrappunto, in mezzo ai righi ── */
+      if (conIntervalli) {
+        let fondoSu = 100, cimaGiu = 140;
+        try { fondoSu = stave.getYForLine(4); cimaGiu = staveB.getYForLine(0); } catch (e) {}
+        const su = [], giuL = [];
+        let t = 0;
+        dati.forEach((dd, i) => { if (dd.stanghetta) return; su.push({ t, fine: t + dd.battiti, d: dd, n: note[i] }); t += dd.battiti; });
+        t = 0;
+        this._datiB.forEach((dd, i) => { if (dd.stanghetta) return; giuL.push({ t, fine: t + dd.battiti, d: dd, n: giu && giu.note ? giu.note[i] : null }); t += dd.battiti; });
+        const piene = L => L.filter(x => !x.d.pausa).length;
+        if (piene(su) && piene(giuL)) {
+          const sopraMossa = piene(su) >= piene(giuL);
+          const [mossa, ferma] = sopraMossa ? [su, giuL] : [giuL, su];
+          /* dove finisce l'inchiostro di una nota: le teste e il gambo */
+          const estremi = (n) => {
+            const yy = [];
+            try { (n.getYs() || []).forEach(v => yy.push(v)); } catch (e) {}
+            try {
+              const conGambo = !(typeof n.hasStem === 'function' && !n.hasStem()) && !/^w/.test(n.getDuration ? n.getDuration() : '');
+              if (conGambo) { const se = n.getStemExtents(); if (se) yy.push(se.baseY, se.topY); }
+            } catch (e) {}
+            return yy.filter(v => isFinite(v));
+          };
+          mossa.forEach(x => {
+            if (x.d.pausa) return;
+            const y = suonaA(ferma, x.t);
+            if (!y) return;
+            const xx = ics(x.n);
+            if (xx === null) return;
+            /* in mezzo fra la nota di sopra e quella di sotto, anche quando la
+               voce grave sale sopra il suo rigo (o l'acuta scende sotto il suo) */
+            const nSu = sopraMossa ? x.n : y.n, nGiu = sopraMossa ? y.n : x.n;
+            const giuSu = Math.max(fondoSu, ...estremi(nSu).map(v => v + 6));
+            const suGiu = Math.min(cimaGiu, ...estremi(nGiu).map(v => v - 6));
+            const yI = Math.max((giuSu + suGiu) / 2 + 5, giuSu + 14);
+            let n;
+            try { n = Math.abs(altezza(x.d.keys[0]).gen - altezza(y.d.keys[0]).gen) + 1; } catch (e) { return; }
+            if (n > 10) n = ((n - 1) % 7) + 1;
+            if (n === 1 && Math.abs(altezza(x.d.keys[0]).gen - altezza(y.d.keys[0]).gen) > 0) n = 8;
+            riga(xx, yI, String(n), 'tac-cifra tac-intervallo', 15);
+          });
+        }
+      }
+      const cifreNumeriche = cifre.length && cifre.every(c => /^\s*(-|\d{1,2})\s*$/.test(c));
+      if (conIntervalli && (!grezze || cifreNumeriche) && !conNumeriche) return;
+
+      const fileNum = figure.reduce((m, f) => Math.max(m, f.length), 0);
+      let k = 0, kf = 0;
       let piuGiu = base;
       quali.forEach((d, i) => {
         if (d.stanghetta || d.pausa) return;
+        const x0 = ics(dove[i]);
+        if (conNumeriche) {
+          const f = figure[kf++] || [];
+          if (x0 !== null && f.length) {
+            let yf = base;
+            f.forEach(pezzo => {
+              const m = String(pezzo).match(/^([\u266F\u266D\u266E]*)(\d*)$/);
+              if (m && m[2]) {
+                riga(x0, yf, m[2], 'tac-cifra tac-numerica', corpo);
+                if (m[1]) {
+                  const tt = riga(x0 - corpo * (.28 * m[2].length + .1), yf - corpo * .24, m[1],
+                                  'tac-cifra tac-cifra-alt tac-numerica', corpo * .82);
+                  tt.setAttribute('text-anchor', 'end');
+                }
+              } else if (m && m[1]) {
+                riga(x0, yf - corpo * .22, m[1], 'tac-cifra tac-cifra-alt tac-numerica', corpo * .9);
+              }
+              yf += 19;
+              if (yf > piuGiu) piuGiu = yf;
+            });
+          }
+        }
         const c = cifre[k++];
         if (c === undefined || c === '' || c.trim() === '-') return;
-        const x = ics(dove[i]);
+        const x = x0;
         if (x === null) return;
         /* Due modi di andare a capo, e vogliono dire due cose diverse:
            « 6:4 » sono le cifre impilate di un basso cifrato, e stanno
            tutte nello stesso inchiostro; « vi=ii » e' la doppia cifratura
            di un accordo comune, e la seconda riga e' la tonalita' nuova. */
-        let y = base;
+        let y = base + (conNumeriche ? fileNum * 19 + 6 : 0);
         String(c).split('=').forEach(function (parte, n) {
           parte.split(':').forEach(function (pezzo) {
             if (!pezzo.trim()) return;

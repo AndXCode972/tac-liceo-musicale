@@ -1463,7 +1463,7 @@
      puoi togliere il pulsante per l'ascolto». L'attributo `play` resta nei
      sorgenti, ma il tasto si mostra soltanto dove l'ascolto è l'esercizio:
      il dettato (guidato, o nel blocco «dettato-ascolti») e le slide di
-     percezione. Fuori dalle lezioni (Workbook, verifiche) non cambia nulla. */
+     percezione. Fuori dalle lezioni (La scoperta compositiva, verifiche) non cambia nulla. */
   /* ⚠ 11/11/2026, Andrea: «puoi togliere la striscia con i pulsanti
      ascolta dagli esempi? continuo a vederla ovunque». Prima la striscia
      restava fuori dalle slide (quaderno, materiali) e nelle slide di
@@ -1690,7 +1690,7 @@
                riga (fa3). */
             const sn = new VF.StaveNote({ keys: d.pausa ? [d.dur === 'w' ? 'f/3' : 'd/3'] : d.keys, duration: d.dur + (d.puntata ? 'd' : '') + (d.pausa ? 'r' : ''), clef: 'bass' });
             if (quattro) sn.setStemDirection(VF.Stem.DOWN);
-            else if (!d.pausa) sn.setStemDirection(versoTerzoRigo(VF, sn));   /* il terzo rigo: v. `versoTerzoRigo` */
+            else if (!d.pausa) sn.setStemDirection(VF.Stem.DOWN);   /* Andrea, 1/12/2026: «i bassi sempre con le gambe verso il basso» */
             if (!d.pausa) d.keys.forEach((k, i) => {
               const p = N.scomponi(k);
               { const sg = segnoDi(d, i, p); if (sg) sn.addModifier(new VF.Accidental(sg), i); }
@@ -1704,7 +1704,7 @@
           vB.addTickables(noteB);
           const perGruppoB = parseInt(this.getAttribute('travatura') || '', 10);
           const travB = travaPerMovimento(VF, this._datiB, noteB, perGruppoB,
-                                          quattro ? VF.Stem.DOWN : null);
+                                          VF.Stem.DOWN);   /* il basso sempre in giù, anche nelle travi */
           /* e adesso il gambo torna in giù: `generateBeams` l'ha appena
              ricalcolato. Solo a quattro parti — da solo, il basso tiene
              la direzione che gli viene dall'altezza. */
@@ -2159,7 +2159,7 @@
          gravi con i tagli addizionali. Un rigo di ritmo su una riga sola ne
          usa meno della meta', e gli ottanta pixel che restano sono bianco,
          anche stampato. Su un foglio con sei righi fanno quasi mezza pagina,
-         ed e' la ragione per cui il Workbook «sembra pieno di spazi vuoti e
+         ed e' la ragione per cui la Scoperta compositiva «sembra pieno di spazi vuoti e
          cose molto grandi».
 
          Si misura quello che e' stato disegnato davvero e si ritaglia
@@ -2898,7 +2898,7 @@
        mano su ogni rigo e si scollerebbe al primo cambio di larghezza.
        Disegnata in SVG parte dalla coordinata che VexFlow ha dato alla
        nota, e resta puntata anche se il rigo si stringe. In più si
-       stampa nera e nitida, che è come il Workbook va in fotocopia. */
+       stampa nera e nitida, che è come la Scoperta compositiva va in fotocopia. */
     disegnaSegni(tela, stave, dati, note) {
       const svg = tela.querySelector('svg');
       if (!svg) return;
@@ -3178,7 +3178,7 @@
 
       /* ══ A PASSI ══
          Senza `a-passi` i segni ci sono tutti e la slide è una tavola
-         già commentata: va bene per il Workbook, dove non c'è nessuno
+         già commentata: va bene per la Scoperta compositiva, dove non c'è nessuno
          che parla. In aula serve il contrario, e lo dice Andrea:
          «mentre se ne parla». Quindi si nascondono e si accendono a uno
          a uno, e sotto compare la frase del segno acceso. */
@@ -3604,7 +3604,7 @@
       /* ⚠ E IL LOOP VALE DOVUNQUE, non solo nelle slide `perc`.
          Andrea, stesso giorno: «in loop, tutti questi esempi dovunque
          nelle slides». Un esempio ritmico breve in una slide gira finche'
-         non lo si ferma. Nei fascicoli e nel Workbook no: li' si legge. */
+         non lo si ferma. Nei fascicoli e nella Scoperta compositiva no: li' si legge. */
       const battute = this._dati.filter(d => d.stanghetta).length + 1;
       const inLoop = this.hasAttribute('loop') ||
         (soloRitmo && battute <= 4 && !this.hasAttribute('nascondi') && !righe &&
@@ -4711,7 +4711,7 @@
          Questa riga stampava «Risposte: 1b · 2a · 3b…» in fondo a ogni
          quiz. Sul foglio dell'allenamento ci sta — si fa l'esercizio e poi
          si controlla. In fondo alla verifica no, ed era li' anche li':
-         chiunque stampasse il Workbook si portava a casa le soluzioni
+         chiunque stampasse la Scoperta compositiva si portava a casa le soluzioni
          della prova che fa voto.
 
          Adesso, dentro una verifica, i dati non hanno nemmeno il campo
@@ -7209,7 +7209,7 @@
            «brano intero — da restringere», promemoria per chi monta il
            corso. Andrea, 22 settembre: «togli le etichette da restringere
            e dati non validi». Ha ragione: uno studente che apre il
-           Workbook la sera legge un avviso che riguarda il mio lavoro,
+           La scoperta compositiva la sera legge un avviso che riguarda il mio lavoro,
            non il suo, e non sa che farsene. Il promemoria resta dove
            serve — nella console e nei controlli del progetto. */
         if (da === null && !giaSorgente && window.console && console.info) {
@@ -7391,10 +7391,10 @@
       /* I dati stanno dentro l'elemento: così la lezione funziona anche
          aperta da disco, dove il browser blocca il caricamento dei file. */
       /* ⚠ E NEANCHE LE DIAGNOSI. «dati non validi», «audio non trovato»,
-         «nessun dato» dicevano la verità — nel Workbook il corpo del tag
+         «nessun dato» dicevano la verità — nella Scoperta compositiva il corpo del tag
          conteneva ancora `{{A05}}`, che JSON non è — ma la dicevano alla
          persona sbagliata. La causa è sistemata nel montaggio
-         (`monta.incorpora_brani`, chiamata adesso anche dal Workbook);
+         (`monta.incorpora_brani`, chiamata adesso anche dalla Scoperta compositiva);
          qui il guasto si scrive in console, dove lo leggo io. In pagina
          resta il riquadro muto, che almeno non spiega allo studente un
          problema che non è suo. */
@@ -7561,7 +7561,7 @@
          reale e senza riquadro, le partiture devono essere subito visibili
          nelle slides». Dentro una slide ogni brano è `in-vista`, senza
          doverlo scrivere: il riquadro cliccabile resta solo fuori dalle
-         slide (Workbook, pagine di materiali). */
+         slide (La scoperta compositiva, pagine di materiali). */
       if (!this.hasAttribute('in-vista') && this.closest && this.closest('section.slide')) {
         this.setAttribute('in-vista', '');
       }
@@ -8747,7 +8747,7 @@
        cui si è nasce aperta, le altre chiuse. Andrea, 17 agosto: «per
        andare alle lezioni della quinta devo scorrere fino in fondo». */
     /* I due collegamenti fissi della barra: il workbook dell'unità
-       aperta e il quaderno di lettura della classe.
+       aperta e la Conquista della lettura della classe.
 
        Non tutti e undici i workbook: **quello di questa unità**. Un
        elenco da scegliere in mezzo alla lezione è un elenco che non si
@@ -8773,7 +8773,7 @@
       const lib = mat.find(m => m.tipo === 'libro' && m.unita === qui.unita);
       let h = '';
       if (wb) h += '<a class="uscita materiale" href="../materiali/' + wb.file +
-                   '" title="' + wb.titolo + ': i compiti di questa unità">Workbook</a>';
+                   '" title="' + wb.titolo + ': i compiti di questa unità">La scoperta compositiva</a>';
       if (lib) h += '<a class="uscita materiale" href="../materiali/' + lib.file +
                     '" title="' + lib.titolo + ': la lezione distesa, da stampare">Libro</a>';
       if (let_) h += '<a class="uscita materiale" href="../materiali/' + let_.file +
@@ -9019,7 +9019,7 @@
            quattro difetti insieme, e sono tutti la stessa cosa — otto
            comandi in fila indiana in una barra alta 58 pixel:
 
-             · «Workbook» e «Letture» impilati uno sopra l'altro, fuori
+             · «La scoperta compositiva» e «Letture» impilati uno sopra l'altro, fuori
                dalla barra sotto e sopra;
              · «Vai a» spezzato in due righe;
              · il titolo della slide addosso alla freccia indietro;
@@ -9033,7 +9033,7 @@
            una domanda:
 
                DA DOVE VENGO      DOVE SONO        CHE COSA APRO
-               ← Classe  Corso    ‹  3 / 16  ›     Workbook Letture ☰ Vai a
+               ← Classe  Corso    ‹  3 / 16  ›     La scoperta compositiva Letture ☰ Vai a
 
            Le frecce restano al centro come prima, e adesso sono
            davvero al centro invece che spinte lì da quello che le
@@ -9094,7 +9094,7 @@
              Servivano a leggere la lezione come un documento e a
              stamparla come dispensa. Tutti e due nascono da quando la
              lezione era anche il materiale di studio; adesso quel
-             mestiere lo fanno il Workbook, il fascicolo di solfeggio e —
+             mestiere lo fanno la Scoperta compositiva, il fascicolo di solfeggio e —
              quando ci sarà — il libro. Due pulsanti che offrono una
              seconda strada verso una cosa che ha già la sua non
              aiutano: fanno chiedere quale delle due sia quella giusta.

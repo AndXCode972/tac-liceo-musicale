@@ -1009,6 +1009,9 @@
     }
   }
   /* dove pende la pausa di semibreve: sotto la quarta linea, chiave per chiave */
+  /* la pausa sta in mezzo al rigo, in ogni chiave (30/11/2026: in chiave di
+     basso le pause di semiminima finivano sopra il rigo, alla `b/4` del violino) */
+  const CENTRO_RIGO = { treble: 'b/4', percussion: 'b/4', bass: 'd/3', alto: 'c/4', tenor: 'a/3' };
   const QUARTA_LINEA = { treble: 'd/5', percussion: 'd/5', bass: 'f/3', alto: 'e/4', tenor: 'c/4' };
 
   /* IL RIGO DA RIEMPIRE.
@@ -1095,6 +1098,15 @@
      sotto una trave; una pausa o una nota lunga interrompono. Il gambo si
      fissa PRIMA di costruire la trave: `verso` se c'è (le quattro parti),
      altrimenti lo sceglie la trave dall'altezza media del gruppo. */
+  /* La regola del terzo rigo (Andrea, 30 novembre 2026): sotto la terza
+     linea gambo in su, sopra in giù, sulla terza linea in su. Per un
+     accordo conta il punto di mezzo fra la nota più bassa e la più alta. */
+  function versoTerzoRigo(VF, sn) {
+    const righe = sn.getKeyProps().map(k => k.line);
+    const mezzo = (Math.min.apply(null, righe) + Math.max.apply(null, righe)) / 2;
+    return mezzo > 3 ? VF.Stem.DOWN : VF.Stem.UP;
+  }
+
   function travaPerMovimento(VF, dati, note, perGruppo, verso) {
     const unita = perGruppo > 0 ? perGruppo / 2 : 1;      // in semiminime
     const fuori = [];
@@ -1678,6 +1690,7 @@
                riga (fa3). */
             const sn = new VF.StaveNote({ keys: d.pausa ? [d.dur === 'w' ? 'f/3' : 'd/3'] : d.keys, duration: d.dur + (d.puntata ? 'd' : '') + (d.pausa ? 'r' : ''), clef: 'bass' });
             if (quattro) sn.setStemDirection(VF.Stem.DOWN);
+            else if (!d.pausa) sn.setStemDirection(versoTerzoRigo(VF, sn));   /* il terzo rigo: v. `versoTerzoRigo` */
             if (!d.pausa) d.keys.forEach((k, i) => {
               const p = N.scomponi(k);
               { const sg = segnoDi(d, i, p); if (sg) sn.addModifier(new VF.Accidental(sg), i); }
@@ -1825,7 +1838,7 @@
           if (vuotoS && d.pausa) return fantasmaVF(VF, d, this.getAttribute('time'));
           const semibreve = d.pausa && d.dur === 'w' && !d.puntata;
           const sn = new VF.StaveNote({
-            keys: semibreve ? [QUARTA_LINEA[clef] || 'd/5'] : d.keys,
+            keys: semibreve ? [QUARTA_LINEA[clef] || 'd/5'] : (d.pausa ? [CENTRO_RIGO[clef] || 'b/4'] : d.keys),
             duration: d.dur + (d.puntata ? 'd' : '') + (d.pausa ? 'r' : ''),
             clef: clef
             /* niente `alignCenter`: con le stanghette scritte come note a
@@ -1834,7 +1847,17 @@
                stanghetta. Resta all'inizio della battuta, dov'e' leggibile. */
           });
           /* il soprano ha il gambo in su: sotto di lui c'è il contralto */
+
+          /* LA NOTA SUL TERZO RIGO. Andrea, 30 novembre 2026: «per i solfeggi
+             vale la regola del terzo rigo ... nel caso di melodia scritta sul
+             terzo rigo le gambe vanno in alto». Una voce sola segue la regola
+             dell'altezza (sotto la terza linea in su, sopra in giù), ma la
+             nota proprio sulla terza linea ha il gambo in su. Prima, senza
+             questa riga, VexFlow metteva il gambo SEMPRE in su (non sceglie
+             da sé se non glielo si chiede). Nel corale (le quattro parti, `quattro`) il
+             soprano ha sempre il gambo in su e il basso sempre in giù. */
           if (quattro) sn.setStemDirection(VF.Stem.UP);
+          else if (!d.pausa) sn.setStemDirection(versoTerzoRigo(VF, sn));
           if (!d.pausa) {
             d.keys.forEach((k, i) => {
               const p = N.scomponi(k);

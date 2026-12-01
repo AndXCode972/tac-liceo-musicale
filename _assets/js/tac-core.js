@@ -2065,7 +2065,7 @@
           const passo = campata / (totale || 1);
           const scarto = 0.11 * campata / battute;
           const gruppi = [{ dati: dati, note: note }]
-            .concat(giu ? [{ dati: giu.dati, note: giu.note }] : [])
+            .concat(giu ? [{ dati: giu.dati || this._datiB, note: giu.note }] : [])   /* 1/12/2026: giu non ha `dati`, sono in `_datiB` */
             .concat(vociInterne.map(v => ({ dati: v.dati, note: v.note })));
           gruppi.forEach(g => {
             if (!g || !g.note || !g.note.length) return;
@@ -2126,6 +2126,24 @@
           giu.voce.draw(ctx, staveB);
           giu.trav.forEach(b => b.setContext(ctx).draw());
         }
+        /* ══ LE STANGHETTE ATTRAVERSO I DUE RIGHI ══
+           Andrea, 1/12/2026: «nei bassi e in generale col doppio pentagramma
+           le stanghette prendono entrambi i pentagrammi». Le stanghette sono
+           note di ciascuna voce (BarNote) e VexFlow le disegna solo sul loro
+           rigo: qui si chiude lo spazio fra la quinta riga dell'acuto e la
+           prima del grave, alla stessa x. La prima e l'ultima le fanno già
+           i connettori del sistema. */
+        if (staveB) {
+          const y0 = stave.getYForLine(4), y1 = staveB.getYForLine(0);
+          note.forEach((n, i) => {
+            if (!dati[i] || !dati[i].stanghetta) return;
+            try {
+              const x = n.getAbsoluteX();
+              ctx.fillRect(x, y0, 1, y1 - y0);
+              if (dati[i].stanghetta === '||') ctx.fillRect(x - 3, y0, 1, y1 - y0);
+            } catch (e) { /* una stanghetta senza posizione resta com'è */ }
+          });
+        }
         vociInterne.forEach(v => {
           v.voce.draw(ctx, v.rigo);
           (v.trav || []).forEach(b => b.setContext(ctx).draw());
@@ -2144,6 +2162,16 @@
         }
         /* ══ E LA CIFRATURA, che si incolonna sotto il basso ══ */
         this.disegnaCifre(tela, stave, staveB, dati, note);
+        /* ══ LE NOTE NASCOSTE: il pianoforte da scrivere sotto il canto ══
+           Andrea, 1/12/2026: la melodia accompagnata su tre righi. Il doppio
+           rigo del pianoforte porta le stesse note del canto, invisibili:
+           così il formattatore mette le stanghette esattamente dove stanno
+           nel canto sopra, e restano solo i righi vuoti, le chiavi e le
+           stanghette. */
+        if (this.hasAttribute('note-nascoste')) {
+          tela.querySelectorAll('g.vf-stavenote, g.vf-beam, g.vf-tuplet, g.vf-stavetie, g.vf-annotation, g.vf-curve')
+            .forEach(g => { g.style.visibility = 'hidden'; });
+        }
       } else if (this._vociGiu) {
         /* rigo acuto vuoto e grave pieno: caso raro ma possibile, e senza
            questo il grave non verrebbe disegnato affatto — la formattazione

@@ -651,7 +651,10 @@
         (this.AMBITI[nome] || ['C3','C4','C5']).forEach(n => urls[n] = n + '.mp3');
       }
 
+      /* 2/12/2026: 5 MB al primo caricamento possono superare 6 s: per i
+         campioni del sito si aspetta fino a 20 s, per la riserva 6 */
       const carica = (dove) => new Promise(risolvi => {
+        const attesa = dove === riserva ? 6000 : 20000;
         try {
           const sp = new Tone.Sampler({
             urls, baseUrl: dove, release: nome === 'salamander' ? 1.2 : 0.5,
@@ -660,7 +663,7 @@
                              risolvi(sp); },
             onerror: () => risolvi(null)
           }).connect(this._bus);
-          setTimeout(() => risolvi(sp.loaded ? sp : null), 6000);
+          setTimeout(() => risolvi(sp.loaded ? sp : null), attesa);
         } catch (e) { risolvi(null); }
       });
       const p = carica(base).then(sp => (sp || !riserva || riserva === base) ? sp : carica(riserva));

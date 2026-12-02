@@ -630,8 +630,17 @@
       if (typeof Tone === 'undefined' || !this._bus) return null;
 
       let base, urls;
+      /* ⚠ 2 dicembre 2026, Andrea: «sì, sistema» — il pianoforte arrivava
+         ogni volta da tonejs.github.io: con la rete lenta o assente il
+         dettato suonava con il sintetizzatore. Ora i campioni stanno nel
+         sito (`_assets/audio/salamander/`, Salamander Grand Piano, CC-BY
+         3.0, A. Holm); la rete resta solo di riserva. */
+      let riserva = null;
       if (nome === 'salamander') {
-        base = 'https://tonejs.github.io/audio/salamander/';
+        const qui = (typeof DOVE_CORE === 'string' && DOVE_CORE) ? DOVE_CORE :
+          (([...document.querySelectorAll('script[src]')].find(x => /tac-core\.js/.test(x.getAttribute('src') || '')) || {}).src || '');
+        riserva = 'https://tonejs.github.io/audio/salamander/';
+        base = qui ? qui.replace(/js\/tac-core\.js.*$/, 'audio/salamander/') : riserva;
         urls = {};
         ['A0','C1','D#1','F#1','A1','C2','D#2','F#2','A2','C3','D#3','F#3','A3',
          'C4','D#4','F#4','A4','C5','D#5','F#5','A5','C6','D#6','F#6','A6','C7']
@@ -642,10 +651,10 @@
         (this.AMBITI[nome] || ['C3','C4','C5']).forEach(n => urls[n] = n + '.mp3');
       }
 
-      const p = new Promise(risolvi => {
+      const carica = (dove) => new Promise(risolvi => {
         try {
           const sp = new Tone.Sampler({
-            urls, baseUrl: base, release: nome === 'salamander' ? 1.2 : 0.5,
+            urls, baseUrl: dove, release: nome === 'salamander' ? 1.2 : 0.5,
             onload:  () => { this.campionato = true;
                              document.dispatchEvent(new CustomEvent('tac-strumento'));
                              risolvi(sp); },
@@ -654,6 +663,7 @@
           setTimeout(() => risolvi(sp.loaded ? sp : null), 6000);
         } catch (e) { risolvi(null); }
       });
+      const p = carica(base).then(sp => (sp || !riserva || riserva === base) ? sp : carica(riserva));
       this._strum[nome] = p;
       return p;
     },
@@ -3423,7 +3433,27 @@
          assegnato un istante NEGATIVO — cioè partiva prima del clic.
          Trovato simulando i tempi fuori dal browser, non guardando. */
       const dentro = (q0, q1) => q1 > inizio + 1e-9 && q0 < fine - 1e-9;
-      const avvioT = Tone.now() + 0.15;
+      /* ⚠ 2 dicembre 2026, Andrea: «sì, sistema» — nei dettati la musica
+         partiva a freddo, senza dire il tempo né dove sta il battere (la
+         traccia montata della U1 L6 i battiti li aveva, il pannello no).
+         Ora, se il rigo è un dettato (`_preparazione`, messo da
+         `guidaDettato`), prima di ogni esecuzione c'è una battuta di colpi:
+         il primo forte, gli altri come la pulsazione; in 6/8 due colpi
+         puntati, in 2/2 due minime. Stanno nella coda del rigo: «Ferma» li
+         toglie insieme alle note. */
+      let prepN = 0, prepQ = 1;
+      if (this._preparazione) {
+        const [pn, pd] = (this.getAttribute('time') || '4/4').split('/').map(Number);
+        if (pd === 8 && pn % 3 === 0) { prepN = pn / 3; prepQ = 1.5; }
+        else { prepN = pn || 4; prepQ = 4 / (pd || 4); }
+      }
+      const t0prep = Tone.now() + 0.15;
+      for (let k = 0; k < prepN; k++) {
+        const tc = t0prep + k * prepQ * durBattito;
+        const liv = k === 0 ? Audio.LIVELLI.metro : Audio.LIVELLI.puls;
+        this.inCoda(tc, () => Audio.tick && Audio.tick.triggerAttackRelease(liv.altezza, '64n', tc, liv.forza));
+      }
+      const avvioT = t0prep + prepN * prepQ * durBattito;
       const quando = (q0) => avvioT + (q0 - inizio) * durBattito;
       /* da dove e quando parte il suono: la barra del dettato guidato si
          sincronizza su questo, non sull'orologio del clic (il pianoforte
@@ -3702,6 +3732,7 @@
        riferimento, tutto due volte, le coppie, il collegamento, la verifica. */
     const tipo = rigo.getAttribute('guidato') || 'melodico';
     const melodico = tipo !== 'ritmico' && tipo !== 'metro';
+    rigo._preparazione = true;      /* la battuta di colpi prima di ogni esecuzione (2/12/2026) */
     const COPPIA = { 'melodico': [': il ritmo', ': le altezze'], 'basso': [': il ritmo', ': le altezze'],
                      'due-voci': [': la voce di sopra', ': la voce di sotto'],
                      'armonico': [': il basso', ': le funzioni (e il soprano, se avanza tempo)'] }[tipo] || ['', ''];
